@@ -1,0 +1,43 @@
+/* app/globals.css */
+
+/* 1. Tailwind Directives - MUST be at the top */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 2. Custom CSS Variables */
+:root {
+  /* Light Mode Defaults */
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark Mode Overrides */
+    --color-background: #0a0a0a;
+    --color-foreground: #ededed;
+  }
+}
+
+/* 3. Base Body Styling */
+body {
+  /* Apply the CSS variables to the body */
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+
+  /* Apply the default font */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  line-height: 1.6;
+
+  /* Ensure smooth color transition for dark mode toggle */
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* 4. Optional: Reset/Override Tailwind base styles */
+@layer base {
+  /* Set headings to use the foreground color */
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-foreground);
+  }
+}
