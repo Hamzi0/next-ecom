@@ -15,12 +15,12 @@ export default function RootLayout({
               ECOM-PRO
             </h1>
             <nav className="text-gray-600 font-medium">
-              {/* Could link to other pages here */}
               <span className="hidden sm:inline">Product Management</span>
             </nav>
           </div>
         </header>
-        <div className="pt-8 pb-16 min-h-[calc(100vh-68px)] bg-gray-50">
+        {/* Added background class to this main container for styling */}
+        <div className="pt-8 pb-16 min-h-[calc(100vh-68px)] bg-gray-50"> 
           {children}
         </div>
       </body>

@@ -54,13 +54,17 @@ export async function addToCart(formData: FormData) {
 }
 
 /**
- * Removes a product from the cart.
+ * Removes a product from the cart. (FIXED: Returns Promise<void>)
  * @param productId - The ID of the product to remove.
  */
-export async function removeFromCart(productId: number) {
+export async function removeFromCart(productId: number): Promise<void> {
+  // Simulate network delay
+  await new Promise(resolve => setTimeout(resolve, 50)); 
+  
   currentCart = currentCart.filter(item => item.productId !== productId);
+  
   revalidatePath('/'); // Revalidate the page to fetch the updated cart
-  return { success: true, message: 'Item removed from cart.' };
+  // We removed the 'return { success: true, ... }' statement here.
 }
 
 /**

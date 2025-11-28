@@ -25,6 +25,7 @@ export default async function Cart() {
                   <p className="font-semibold text-gray-900 leading-snug">{item.name} <span className="text-xs text-gray-500 font-normal">(x{item.quantity})</span></p>
                   <p className="text-sm text-indigo-600">{formatCurrency(item.price)}</p>
                 </div>
+                {/* Action is bound to the fixed Server Action */}
                 <form action={removeFromCart.bind(null, item.productId)}>
                   <button
                     type="submit"

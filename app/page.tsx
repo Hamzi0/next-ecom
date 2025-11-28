@@ -20,9 +20,9 @@ export default function Home() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-10">
         {/* Main Content Area (Product Listing & Add Form) */}
         <div className="lg:col-span-3 space-y-10">
-          {/* Add New Product Section - Give it a dedicated look */}
+          {/* Add New Product Section */}
           <section className="bg-white p-8 rounded-2xl shadow-xl border border-emerald-100">
-             <AddProductForm /> {/* Reusing the form, but giving it better context */}
+             <AddProductForm />
           </section>
 
           {/* Product Listing Section */}

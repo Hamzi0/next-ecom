@@ -5,7 +5,6 @@ import { useFormStatus } from 'react-dom';
 import { addNewProduct } from '@/lib/actions';
 import { useRef, useState } from 'react';
 
-// Nested Button Component
 function SubmitButton() {
   const { pending } = useFormStatus();
 
@@ -36,7 +35,6 @@ export default function AddProductForm() {
       setMessage({ type: 'error', text: result.message });
     }
 
-    // Clear message after a short display time
     setTimeout(() => setMessage(null), 5000);
   };
 
@@ -44,7 +42,6 @@ export default function AddProductForm() {
     <div>
       <h3 className="text-3xl font-bold text-emerald-800 mb-6 border-b pb-2">➕ Add New Product</h3>
       <form ref={ref} action={handleSubmit} className="space-y-5">
-        {/* Input fields... improved focus styles */}
         <div>
           <label htmlFor="name" className="block text-gray-700 text-sm font-medium mb-1">Product Name</label>
           <input
@@ -78,10 +75,8 @@ export default function AddProductForm() {
           />
         </div>
         
-        {/* Submit Button */}
         <SubmitButton />
 
-        {/* Message Display */}
         {message && (
           <div className={`p-3 rounded-lg text-center font-medium ${message.type === 'success' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
             {message.text}
