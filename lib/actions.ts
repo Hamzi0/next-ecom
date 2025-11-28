@@ -17,22 +17,25 @@ export async function getCart(): Promise<CartItem[]> {
 }
 
 /**
- * Adds a product to the cart or updates its quantity.
+ * Adds a product to the cart or updates its quantity. (FIXED: Returns Promise<void>)
  * @param formData - The form data submitted from the client.
  */
-export async function addToCart(formData: FormData) {
+export async function addToCart(formData: FormData): Promise<void> {
+  // Simulate delay
+  await new Promise(resolve => setTimeout(resolve, 50)); 
+  
   const productId = Number(formData.get('productId'));
 
   if (isNaN(productId)) {
     console.error('Invalid product ID:', formData.get('productId'));
-    return { success: false, message: 'Invalid product ID' };
+    return;
   }
 
   const product = products.find(p => p.id === productId);
 
   if (!product) {
     console.error(`Product with ID ${productId} not found.`);
-    return { success: false, message: 'Product not found' };
+    return;
   }
 
   const existingItemIndex = currentCart.findIndex(item => item.productId === productId);
@@ -50,7 +53,7 @@ export async function addToCart(formData: FormData) {
   }
 
   revalidatePath('/'); // Revalidate the page to fetch the updated cart
-  return { success: true, message: `${product.name} added to cart!` };
+  // No return value here to satisfy the form action contract.
 }
 
 /**
@@ -64,7 +67,7 @@ export async function removeFromCart(productId: number): Promise<void> {
   currentCart = currentCart.filter(item => item.productId !== productId);
   
   revalidatePath('/'); // Revalidate the page to fetch the updated cart
-  // We removed the 'return { success: true, ... }' statement here.
+  // No return value here to satisfy the form action contract.
 }
 
 /**
